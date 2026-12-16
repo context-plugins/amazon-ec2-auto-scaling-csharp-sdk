@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -56,6 +56,34 @@ catch (ApiException<CreateAutoScalingGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AutoScalingGroupApi.CreateAutoScalingGroupAsResult(new CreateAutoScalingGroupRequest
+{
+    Body = new ActionCreateAutoScalingGroupRequest
+    {
+        AutoScalingGroupName = "some example string",
+        MinSize = 1,
+        MaxSize = 1,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -74,6 +102,8 @@ catch (ApiException<CreateAutoScalingGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[CreateAutoScalingGroupError](src/AmazonEc2AutoScaling/Errors/CreateAutoScalingGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateAutoScalingGroupError&gt;&gt; CreateAutoScalingGroupAsResult(CreateAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -124,6 +154,29 @@ catch (ApiException<DeleteAutoScalingGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AutoScalingGroupApi.DeleteAutoScalingGroupAsResult(new DeleteAutoScalingGroupRequest
+{
+    Body = new ActionDeleteAutoScalingGroupRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -142,6 +195,8 @@ catch (ApiException<DeleteAutoScalingGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DeleteAutoScalingGroupError](src/AmazonEc2AutoScaling/Errors/DeleteAutoScalingGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAutoScalingGroupError&gt;&gt; DeleteAutoScalingGroupAsResult(DeleteAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -192,6 +247,29 @@ catch (ApiException<DescribeAutoScalingGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AutoScalingGroupApi.DescribeAutoScalingGroupsAsResult(new DescribeAutoScalingGroupsRequest
+{
+    Body = new ActionDescribeAutoScalingGroupsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -210,6 +288,8 @@ catch (ApiException<DescribeAutoScalingGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeAutoScalingGroupsError](src/AmazonEc2AutoScaling/Errors/DescribeAutoScalingGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAutoScalingGroupsError&gt;&gt; DescribeAutoScalingGroupsAsResult(DescribeAutoScalingGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -260,6 +340,29 @@ catch (ApiException<UpdateAutoScalingGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AutoScalingGroupApi.UpdateAutoScalingGroupAsResult(new UpdateAutoScalingGroupRequest
+{
+    Body = new ActionUpdateAutoScalingGroupRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -278,6 +381,8 @@ catch (ApiException<UpdateAutoScalingGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[UpdateAutoScalingGroupError](src/AmazonEc2AutoScaling/Errors/UpdateAutoScalingGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateAutoScalingGroupError&gt;&gt; UpdateAutoScalingGroupAsResult(UpdateAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -332,6 +437,29 @@ catch (ApiException<CreateLaunchConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LaunchConfigurationApi.CreateLaunchConfigurationAsResult(new CreateLaunchConfigurationRequest
+{
+    Body = new ActionCreateLaunchConfigurationRequest { LaunchConfigurationName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -350,6 +478,8 @@ catch (ApiException<CreateLaunchConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[CreateLaunchConfigurationError](src/AmazonEc2AutoScaling/Errors/CreateLaunchConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLaunchConfigurationError&gt;&gt; CreateLaunchConfigurationAsResult(CreateLaunchConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -400,6 +530,29 @@ catch (ApiException<DeleteLaunchConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LaunchConfigurationApi.DeleteLaunchConfigurationAsResult(new DeleteLaunchConfigurationRequest
+{
+    Body = new ActionDeleteLaunchConfigurationRequest { LaunchConfigurationName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -418,6 +571,8 @@ catch (ApiException<DeleteLaunchConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DeleteLaunchConfigurationError](src/AmazonEc2AutoScaling/Errors/DeleteLaunchConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLaunchConfigurationError&gt;&gt; DeleteLaunchConfigurationAsResult(DeleteLaunchConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -468,6 +623,27 @@ catch (ApiException<DescribeLaunchConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LaunchConfigurationApi.DescribeLaunchConfigurationsAsResult(
+    new DescribeLaunchConfigurationsRequest { Body = new ActionDescribeLaunchConfigurationsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -486,6 +662,8 @@ catch (ApiException<DescribeLaunchConfigurationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeLaunchConfigurationsError](src/AmazonEc2AutoScaling/Errors/DescribeLaunchConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLaunchConfigurationsError&gt;&gt; DescribeLaunchConfigurationsAsResult(DescribeLaunchConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -544,6 +722,33 @@ catch (ApiException<DeleteLifecycleHookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecycleHookApi.DeleteLifecycleHookAsResult(new DeleteLifecycleHookRequest
+{
+    Body = new ActionDeleteLifecycleHookRequest
+    {
+        LifecycleHookName = "some example string",
+        AutoScalingGroupName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -562,6 +767,8 @@ catch (ApiException<DeleteLifecycleHookError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DeleteLifecycleHookError](src/AmazonEc2AutoScaling/Errors/DeleteLifecycleHookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLifecycleHookError&gt;&gt; DeleteLifecycleHookAsResult(DeleteLifecycleHookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -612,6 +819,29 @@ catch (ApiException<DescribeLifecycleHooksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecycleHookApi.DescribeLifecycleHooksAsResult(new DescribeLifecycleHooksRequest
+{
+    Body = new ActionDescribeLifecycleHooksRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -630,6 +860,8 @@ catch (ApiException<DescribeLifecycleHooksError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeLifecycleHooksError](src/AmazonEc2AutoScaling/Errors/DescribeLifecycleHooksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLifecycleHooksError&gt;&gt; DescribeLifecycleHooksAsResult(DescribeLifecycleHooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -684,6 +916,33 @@ catch (ApiException<PutLifecycleHookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecycleHookApi.PutLifecycleHookAsResult(new PutLifecycleHookRequest
+{
+    Body = new ActionPutLifecycleHookRequest
+    {
+        LifecycleHookName = "some example string",
+        AutoScalingGroupName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -702,6 +961,8 @@ catch (ApiException<PutLifecycleHookError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[PutLifecycleHookError](src/AmazonEc2AutoScaling/Errors/PutLifecycleHookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutLifecycleHookError&gt;&gt; PutLifecycleHookAsResult(PutLifecycleHookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -760,6 +1021,33 @@ catch (ApiException<AttachLoadBalancersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoadBalancer.AttachLoadBalancersAsResult(new AttachLoadBalancersRequest
+{
+    Body = new ActionAttachLoadBalancersRequest
+    {
+        AutoScalingGroupName = "some example string",
+        LoadBalancerNames = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -778,6 +1066,8 @@ catch (ApiException<AttachLoadBalancersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[AttachLoadBalancersError](src/AmazonEc2AutoScaling/Errors/AttachLoadBalancersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AttachLoadBalancersError&gt;&gt; AttachLoadBalancersAsResult(AttachLoadBalancersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -828,6 +1118,29 @@ catch (ApiException<DescribeLoadBalancersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoadBalancer.DescribeLoadBalancersAsResult(new DescribeLoadBalancersOperationRequest
+{
+    Body = new ActionDescribeLoadBalancersRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -846,6 +1159,8 @@ catch (ApiException<DescribeLoadBalancersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeLoadBalancersError](src/AmazonEc2AutoScaling/Errors/DescribeLoadBalancersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLoadBalancersError&gt;&gt; DescribeLoadBalancersAsResult(DescribeLoadBalancersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -900,6 +1215,33 @@ catch (ApiException<DetachLoadBalancersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoadBalancer.DetachLoadBalancersAsResult(new DetachLoadBalancersRequest
+{
+    Body = new ActionDetachLoadBalancersRequest
+    {
+        AutoScalingGroupName = "some example string",
+        LoadBalancerNames = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -918,6 +1260,8 @@ catch (ApiException<DetachLoadBalancersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DetachLoadBalancersError](src/AmazonEc2AutoScaling/Errors/DetachLoadBalancersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachLoadBalancersError&gt;&gt; DetachLoadBalancersAsResult(DetachLoadBalancersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -976,6 +1320,34 @@ catch (ApiException<AttachLoadBalancerTargetGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoadBalancerTargetGroup.AttachLoadBalancerTargetGroupsAsResult(
+    new AttachLoadBalancerTargetGroupsRequest
+    {
+        Body = new ActionAttachLoadBalancerTargetGroupsRequest
+        {
+            AutoScalingGroupName = "some example string",
+            TargetGroupArNs = ["some example string"],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -994,6 +1366,8 @@ catch (ApiException<AttachLoadBalancerTargetGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[AttachLoadBalancerTargetGroupsError](src/AmazonEc2AutoScaling/Errors/AttachLoadBalancerTargetGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AttachLoadBalancerTargetGroupsError&gt;&gt; AttachLoadBalancerTargetGroupsAsResult(AttachLoadBalancerTargetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1045,6 +1419,30 @@ catch (ApiException<DescribeLoadBalancerTargetGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoadBalancerTargetGroup.DescribeLoadBalancerTargetGroupsAsResult(
+    new DescribeLoadBalancerTargetGroupsOperationRequest
+    {
+        Body = new ActionDescribeLoadBalancerTargetGroupsRequest { AutoScalingGroupName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1063,6 +1461,8 @@ catch (ApiException<DescribeLoadBalancerTargetGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeLoadBalancerTargetGroupsError](src/AmazonEc2AutoScaling/Errors/DescribeLoadBalancerTargetGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLoadBalancerTargetGroupsError&gt;&gt; DescribeLoadBalancerTargetGroupsAsResult(DescribeLoadBalancerTargetGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1117,6 +1517,34 @@ catch (ApiException<DetachLoadBalancerTargetGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoadBalancerTargetGroup.DetachLoadBalancerTargetGroupsAsResult(
+    new DetachLoadBalancerTargetGroupsRequest
+    {
+        Body = new ActionDetachLoadBalancerTargetGroupsRequest
+        {
+            AutoScalingGroupName = "some example string",
+            TargetGroupArNs = ["some example string"],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1135,6 +1563,8 @@ catch (ApiException<DetachLoadBalancerTargetGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DetachLoadBalancerTargetGroupsError](src/AmazonEc2AutoScaling/Errors/DetachLoadBalancerTargetGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachLoadBalancerTargetGroupsError&gt;&gt; DetachLoadBalancerTargetGroupsAsResult(DetachLoadBalancerTargetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1193,6 +1623,34 @@ catch (ApiException<DeleteNotificationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotificationConfigurationApi.DeleteNotificationConfigurationAsResult(
+    new DeleteNotificationConfigurationRequest
+    {
+        Body = new ActionDeleteNotificationConfigurationRequest
+        {
+            AutoScalingGroupName = "some example string",
+            TopicArn = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1211,6 +1669,8 @@ catch (ApiException<DeleteNotificationConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DeleteNotificationConfigurationError](src/AmazonEc2AutoScaling/Errors/DeleteNotificationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteNotificationConfigurationError&gt;&gt; DeleteNotificationConfigurationAsResult(DeleteNotificationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1259,6 +1719,27 @@ catch (ApiException<DescribeNotificationConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotificationConfigurationApi.DescribeNotificationConfigurationsAsResult(
+    new DescribeNotificationConfigurationsRequest { Body = new ActionDescribeNotificationConfigurationsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1277,6 +1758,8 @@ catch (ApiException<DescribeNotificationConfigurationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeNotificationConfigurationsError](src/AmazonEc2AutoScaling/Errors/DescribeNotificationConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeNotificationConfigurationsError&gt;&gt; DescribeNotificationConfigurationsAsResult(DescribeNotificationConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1332,6 +1815,35 @@ catch (ApiException<PutNotificationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotificationConfigurationApi.PutNotificationConfigurationAsResult(
+    new PutNotificationConfigurationRequest
+    {
+        Body = new ActionPutNotificationConfigurationRequest
+        {
+            AutoScalingGroupName = "some example string",
+            TopicArn = "some example string",
+            NotificationTypes = ["some example string"],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1350,6 +1862,8 @@ catch (ApiException<PutNotificationConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[PutNotificationConfigurationError](src/AmazonEc2AutoScaling/Errors/PutNotificationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutNotificationConfigurationError&gt;&gt; PutNotificationConfigurationAsResult(PutNotificationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1404,6 +1918,29 @@ catch (ApiException<AttachInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AttachInstancesAsResult(new AttachInstancesRequest
+{
+    Body = new ActionAttachInstancesRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1422,6 +1959,8 @@ catch (ApiException<AttachInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[AttachInstancesError](src/AmazonEc2AutoScaling/Errors/AttachInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AttachInstancesError&gt;&gt; AttachInstancesAsResult(AttachInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1478,6 +2017,36 @@ catch (ApiException<BatchPutScheduledUpdateGroupActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchPutScheduledUpdateGroupActionAsResult(
+    new BatchPutScheduledUpdateGroupActionRequest
+    {
+        Body = new ActionBatchPutScheduledUpdateGroupActionRequest
+        {
+            AutoScalingGroupName = "some example string",
+            ScheduledUpdateGroupActions = [
+                new ScheduledUpdateGroupActionRequest { ScheduledActionName = "some example string" },
+            ],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1496,6 +2065,8 @@ catch (ApiException<BatchPutScheduledUpdateGroupActionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[BatchPutScheduledUpdateGroupActionError](src/AmazonEc2AutoScaling/Errors/BatchPutScheduledUpdateGroupActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchPutScheduledUpdateGroupActionError&gt;&gt; BatchPutScheduledUpdateGroupActionAsResult(BatchPutScheduledUpdateGroupActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1546,6 +2117,29 @@ catch (ApiException<CancelInstanceRefreshError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CancelInstanceRefreshAsResult(new CancelInstanceRefreshRequest
+{
+    Body = new ActionCancelInstanceRefreshRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1564,6 +2158,8 @@ catch (ApiException<CancelInstanceRefreshError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[CancelInstanceRefreshError](src/AmazonEc2AutoScaling/Errors/CancelInstanceRefreshError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelInstanceRefreshError&gt;&gt; CancelInstanceRefreshAsResult(CancelInstanceRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1619,6 +2215,34 @@ catch (ApiException<CompleteLifecycleActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CompleteLifecycleActionAsResult(new CompleteLifecycleActionRequest
+{
+    Body = new ActionCompleteLifecycleActionRequest
+    {
+        LifecycleHookName = "some example string",
+        AutoScalingGroupName = "some example string",
+        LifecycleActionResult = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1637,6 +2261,8 @@ catch (ApiException<CompleteLifecycleActionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[CompleteLifecycleActionError](src/AmazonEc2AutoScaling/Errors/CompleteLifecycleActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CompleteLifecycleActionError&gt;&gt; CompleteLifecycleActionAsResult(CompleteLifecycleActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1687,6 +2313,29 @@ catch (ApiException<CreateOrUpdateTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateOrUpdateTagsAsResult(new CreateOrUpdateTagsRequest
+{
+    Body = new ActionCreateOrUpdateTagsRequest { Tags = [new Tag { Key = "some example string" }] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1705,6 +2354,8 @@ catch (ApiException<CreateOrUpdateTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[CreateOrUpdateTagsError](src/AmazonEc2AutoScaling/Errors/CreateOrUpdateTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateOrUpdateTagsError&gt;&gt; CreateOrUpdateTagsAsResult(CreateOrUpdateTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1755,6 +2406,29 @@ catch (ApiException<DeleteTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteTagsAsResult(new DeleteTagsRequest
+{
+    Body = new ActionDeleteTagsRequest { Tags = [new Tag { Key = "some example string" }] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1773,6 +2447,8 @@ catch (ApiException<DeleteTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DeleteTagsError](src/AmazonEc2AutoScaling/Errors/DeleteTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteTagsError&gt;&gt; DeleteTagsAsResult(DeleteTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1823,6 +2499,29 @@ catch (ApiException<DescribeAccountLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeAccountLimitsAsResult(new DescribeAccountLimitsRequest
+{
+    Body = new ActionDescribeAccountLimitsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1841,6 +2540,8 @@ catch (ApiException<DescribeAccountLimitsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeAccountLimitsError](src/AmazonEc2AutoScaling/Errors/DescribeAccountLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAccountLimitsError&gt;&gt; DescribeAccountLimitsAsResult(DescribeAccountLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1891,6 +2592,29 @@ catch (ApiException<DescribeAccountSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeAccountSettingsAsResult(new DescribeAccountSettingsRequest
+{
+    Body = new ActionDescribeAccountSettingsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1909,6 +2633,8 @@ catch (ApiException<DescribeAccountSettingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeAccountSettingsError](src/AmazonEc2AutoScaling/Errors/DescribeAccountSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAccountSettingsError&gt;&gt; DescribeAccountSettingsAsResult(DescribeAccountSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1959,6 +2685,29 @@ catch (ApiException<DescribeAdjustmentTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeAdjustmentTypesAsResult(new DescribeAdjustmentTypesRequest
+{
+    Body = new ActionDescribeAdjustmentTypesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1977,6 +2726,8 @@ catch (ApiException<DescribeAdjustmentTypesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeAdjustmentTypesError](src/AmazonEc2AutoScaling/Errors/DescribeAdjustmentTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAdjustmentTypesError&gt;&gt; DescribeAdjustmentTypesAsResult(DescribeAdjustmentTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2027,6 +2778,29 @@ catch (ApiException<DescribeAutoScalingInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeAutoScalingInstancesAsResult(new DescribeAutoScalingInstancesRequest
+{
+    Body = new ActionDescribeAutoScalingInstancesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2045,6 +2819,8 @@ catch (ApiException<DescribeAutoScalingInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeAutoScalingInstancesError](src/AmazonEc2AutoScaling/Errors/DescribeAutoScalingInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAutoScalingInstancesError&gt;&gt; DescribeAutoScalingInstancesAsResult(DescribeAutoScalingInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2095,6 +2871,27 @@ catch (ApiException<DescribeAutoScalingNotificationTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeAutoScalingNotificationTypesAsResult(
+    new DescribeAutoScalingNotificationTypesRequest { Body = new ActionDescribeAutoScalingNotificationTypesRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2113,6 +2910,8 @@ catch (ApiException<DescribeAutoScalingNotificationTypesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeAutoScalingNotificationTypesError](src/AmazonEc2AutoScaling/Errors/DescribeAutoScalingNotificationTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAutoScalingNotificationTypesError&gt;&gt; DescribeAutoScalingNotificationTypesAsResult(DescribeAutoScalingNotificationTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2163,6 +2962,29 @@ catch (ApiException<DescribeInstanceRefreshesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeInstanceRefreshesAsResult(new DescribeInstanceRefreshesRequest
+{
+    Body = new ActionDescribeInstanceRefreshesRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2181,6 +3003,8 @@ catch (ApiException<DescribeInstanceRefreshesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeInstanceRefreshesError](src/AmazonEc2AutoScaling/Errors/DescribeInstanceRefreshesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeInstanceRefreshesError&gt;&gt; DescribeInstanceRefreshesAsResult(DescribeInstanceRefreshesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2231,6 +3055,29 @@ catch (ApiException<DescribeLifecycleHookTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeLifecycleHookTypesAsResult(new DescribeLifecycleHookTypesRequest
+{
+    Body = new ActionDescribeLifecycleHookTypesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2249,6 +3096,8 @@ catch (ApiException<DescribeLifecycleHookTypesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeLifecycleHookTypesError](src/AmazonEc2AutoScaling/Errors/DescribeLifecycleHookTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLifecycleHookTypesError&gt;&gt; DescribeLifecycleHookTypesAsResult(DescribeLifecycleHookTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2299,6 +3148,29 @@ catch (ApiException<DescribeMetricCollectionTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeMetricCollectionTypesAsResult(new DescribeMetricCollectionTypesRequest
+{
+    Body = new ActionDescribeMetricCollectionTypesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2317,6 +3189,8 @@ catch (ApiException<DescribeMetricCollectionTypesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeMetricCollectionTypesError](src/AmazonEc2AutoScaling/Errors/DescribeMetricCollectionTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetricCollectionTypesError&gt;&gt; DescribeMetricCollectionTypesAsResult(DescribeMetricCollectionTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2367,6 +3241,29 @@ catch (ApiException<DescribeScalingActivitiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeScalingActivitiesAsResult(new DescribeScalingActivitiesRequest
+{
+    Body = new ActionDescribeScalingActivitiesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2385,6 +3282,8 @@ catch (ApiException<DescribeScalingActivitiesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeScalingActivitiesError](src/AmazonEc2AutoScaling/Errors/DescribeScalingActivitiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeScalingActivitiesError&gt;&gt; DescribeScalingActivitiesAsResult(DescribeScalingActivitiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2435,6 +3334,30 @@ catch (ApiException<DescribeScalingPlanResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeScalingPlanResourcesAsResult(
+    new DescribeScalingPlanResourcesOperationRequest
+    {
+        XAmzTarget = XAmzTarget.AnyScaleScalingPlannerFrontendServiceDescribeScalingPlanResources,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2453,6 +3376,8 @@ catch (ApiException<DescribeScalingPlanResourcesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeScalingPlanResourcesError](src/AmazonEc2AutoScaling/Errors/DescribeScalingPlanResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeScalingPlanResourcesError&gt;&gt; DescribeScalingPlanResourcesAsResult(DescribeScalingPlanResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2503,6 +3428,29 @@ catch (ApiException<DescribeScalingProcessTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeScalingProcessTypesAsResult(new DescribeScalingProcessTypesRequest
+{
+    Body = new ActionDescribeScalingProcessTypesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2521,6 +3469,8 @@ catch (ApiException<DescribeScalingProcessTypesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeScalingProcessTypesError](src/AmazonEc2AutoScaling/Errors/DescribeScalingProcessTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeScalingProcessTypesError&gt;&gt; DescribeScalingProcessTypesAsResult(DescribeScalingProcessTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2568,6 +3518,29 @@ catch (ApiException<DescribeTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeTagsAsResult(new DescribeTagsRequest
+{
+    Body = new ActionDescribeTagsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2586,6 +3559,8 @@ catch (ApiException<DescribeTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeTagsError](src/AmazonEc2AutoScaling/Errors/DescribeTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeTagsError&gt;&gt; DescribeTagsAsResult(DescribeTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2636,6 +3611,29 @@ catch (ApiException<DescribeTerminationPolicyTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeTerminationPolicyTypesAsResult(new DescribeTerminationPolicyTypesRequest
+{
+    Body = new ActionDescribeTerminationPolicyTypesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2654,6 +3652,8 @@ catch (ApiException<DescribeTerminationPolicyTypesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeTerminationPolicyTypesError](src/AmazonEc2AutoScaling/Errors/DescribeTerminationPolicyTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeTerminationPolicyTypesError&gt;&gt; DescribeTerminationPolicyTypesAsResult(DescribeTerminationPolicyTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2708,6 +3708,33 @@ catch (ApiException<DetachInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DetachInstancesAsResult(new DetachInstancesRequest
+{
+    Body = new ActionDetachInstancesRequest
+    {
+        AutoScalingGroupName = "some example string",
+        ShouldDecrementDesiredCapacity = true,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2726,6 +3753,8 @@ catch (ApiException<DetachInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DetachInstancesError](src/AmazonEc2AutoScaling/Errors/DetachInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachInstancesError&gt;&gt; DetachInstancesAsResult(DetachInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2776,6 +3805,29 @@ catch (ApiException<DisableMetricsCollectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisableMetricsCollectionAsResult(new DisableMetricsCollectionRequest
+{
+    Body = new ActionDisableMetricsCollectionRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2794,6 +3846,8 @@ catch (ApiException<DisableMetricsCollectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DisableMetricsCollectionError](src/AmazonEc2AutoScaling/Errors/DisableMetricsCollectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisableMetricsCollectionError&gt;&gt; DisableMetricsCollectionAsResult(DisableMetricsCollectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2848,6 +3902,33 @@ catch (ApiException<EnableMetricsCollectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.EnableMetricsCollectionAsResult(new EnableMetricsCollectionRequest
+{
+    Body = new ActionEnableMetricsCollectionRequest
+    {
+        AutoScalingGroupName = "some example string",
+        Granularity = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2866,6 +3947,8 @@ catch (ApiException<EnableMetricsCollectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[EnableMetricsCollectionError](src/AmazonEc2AutoScaling/Errors/EnableMetricsCollectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EnableMetricsCollectionError&gt;&gt; EnableMetricsCollectionAsResult(EnableMetricsCollectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2920,6 +4003,33 @@ catch (ApiException<EnterStandbyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.EnterStandbyAsResult(new EnterStandbyRequest
+{
+    Body = new ActionEnterStandbyRequest
+    {
+        AutoScalingGroupName = "some example string",
+        ShouldDecrementDesiredCapacity = true,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2938,6 +4048,8 @@ catch (ApiException<EnterStandbyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[EnterStandbyError](src/AmazonEc2AutoScaling/Errors/EnterStandbyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EnterStandbyError&gt;&gt; EnterStandbyAsResult(EnterStandbyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2988,6 +4100,29 @@ catch (ApiException<ExitStandbyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ExitStandbyAsResult(new ExitStandbyRequest
+{
+    Body = new ActionExitStandbyRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3006,6 +4141,8 @@ catch (ApiException<ExitStandbyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[ExitStandbyError](src/AmazonEc2AutoScaling/Errors/ExitStandbyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ExitStandbyError&gt;&gt; ExitStandbyAsResult(ExitStandbyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3062,6 +4199,35 @@ catch (ApiException<GetPredictiveScalingForecastError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPredictiveScalingForecastAsResult(new GetPredictiveScalingForecastRequest
+{
+    Body = new ActionGetPredictiveScalingForecastRequest
+    {
+        AutoScalingGroupName = "some example string",
+        PolicyName = "some example string",
+        StartTime = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+        EndTime = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3080,6 +4246,8 @@ catch (ApiException<GetPredictiveScalingForecastError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[GetPredictiveScalingForecastError](src/AmazonEc2AutoScaling/Errors/GetPredictiveScalingForecastError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPredictiveScalingForecastError&gt;&gt; GetPredictiveScalingForecastAsResult(GetPredictiveScalingForecastRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3130,6 +4298,30 @@ catch (ApiException<GetScalingPlanResourceForecastDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetScalingPlanResourceForecastDataAsResult(
+    new GetScalingPlanResourceForecastDataOperationRequest
+    {
+        XAmzTarget = XAmzTargetGetScalingPlanResourceForecastData.AnyScaleScalingPlannerFrontendServiceGetScalingPlanResourceForecastData,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3148,6 +4340,8 @@ catch (ApiException<GetScalingPlanResourceForecastDataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[GetScalingPlanResourceForecastDataError](src/AmazonEc2AutoScaling/Errors/GetScalingPlanResourceForecastDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetScalingPlanResourceForecastDataError&gt;&gt; GetScalingPlanResourceForecastDataAsResult(GetScalingPlanResourceForecastDataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3203,6 +4397,34 @@ catch (ApiException<LaunchInstancesApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.LaunchInstancesAsResult(new LaunchInstancesOperationRequest
+{
+    Body = new ActionLaunchInstancesRequest
+    {
+        AutoScalingGroupName = "some example string",
+        RequestedCapacity = 1,
+        ClientToken = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3221,6 +4443,8 @@ catch (ApiException<LaunchInstancesApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[LaunchInstancesApiError](src/AmazonEc2AutoScaling/Errors/LaunchInstancesApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, LaunchInstancesApiError&gt;&gt; LaunchInstancesAsResult(LaunchInstancesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3268,6 +4492,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutAccountSettingAsResult(new PutAccountSettingRequest
+{
+    Body = new ActionPutAccountSettingRequest { Name = "some example string", Value = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3286,6 +4530,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonEc2AutoScaling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; PutAccountSettingAsResult(PutAccountSettingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3340,6 +4586,33 @@ catch (ApiException<PutScalingPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutScalingPolicyAsResult(new PutScalingPolicyRequest
+{
+    Body = new ActionPutScalingPolicyRequest
+    {
+        AutoScalingGroupName = "some example string",
+        PolicyName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3358,6 +4631,8 @@ catch (ApiException<PutScalingPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[PutScalingPolicyError](src/AmazonEc2AutoScaling/Errors/PutScalingPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutScalingPolicyError&gt;&gt; PutScalingPolicyAsResult(PutScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3412,6 +4687,33 @@ catch (ApiException<PutScheduledUpdateGroupActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutScheduledUpdateGroupActionAsResult(new PutScheduledUpdateGroupActionRequest
+{
+    Body = new ActionPutScheduledUpdateGroupActionRequest
+    {
+        AutoScalingGroupName = "some example string",
+        ScheduledActionName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3430,6 +4732,8 @@ catch (ApiException<PutScheduledUpdateGroupActionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[PutScheduledUpdateGroupActionError](src/AmazonEc2AutoScaling/Errors/PutScheduledUpdateGroupActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutScheduledUpdateGroupActionError&gt;&gt; PutScheduledUpdateGroupActionAsResult(PutScheduledUpdateGroupActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3484,6 +4788,33 @@ catch (ApiException<RecordLifecycleActionHeartbeatError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RecordLifecycleActionHeartbeatAsResult(new RecordLifecycleActionHeartbeatRequest
+{
+    Body = new ActionRecordLifecycleActionHeartbeatRequest
+    {
+        LifecycleHookName = "some example string",
+        AutoScalingGroupName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3502,6 +4833,8 @@ catch (ApiException<RecordLifecycleActionHeartbeatError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[RecordLifecycleActionHeartbeatError](src/AmazonEc2AutoScaling/Errors/RecordLifecycleActionHeartbeatError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RecordLifecycleActionHeartbeatError&gt;&gt; RecordLifecycleActionHeartbeatAsResult(RecordLifecycleActionHeartbeatRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3552,6 +4885,29 @@ catch (ApiException<ResumeProcessesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ResumeProcessesAsResult(new ResumeProcessesRequest
+{
+    Body = new ActionResumeProcessesRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3570,6 +4926,8 @@ catch (ApiException<ResumeProcessesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[ResumeProcessesError](src/AmazonEc2AutoScaling/Errors/ResumeProcessesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ResumeProcessesError&gt;&gt; ResumeProcessesAsResult(ResumeProcessesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3620,6 +4978,29 @@ catch (ApiException<RollbackInstanceRefreshError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RollbackInstanceRefreshAsResult(new RollbackInstanceRefreshRequest
+{
+    Body = new ActionRollbackInstanceRefreshRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3638,6 +5019,8 @@ catch (ApiException<RollbackInstanceRefreshError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[RollbackInstanceRefreshError](src/AmazonEc2AutoScaling/Errors/RollbackInstanceRefreshError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RollbackInstanceRefreshError&gt;&gt; RollbackInstanceRefreshAsResult(RollbackInstanceRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3692,6 +5075,29 @@ catch (ApiException<SetDesiredCapacityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetDesiredCapacityAsResult(new SetDesiredCapacityRequest
+{
+    Body = new ActionSetDesiredCapacityRequest { AutoScalingGroupName = "some example string", DesiredCapacity = 1 },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3710,6 +5116,8 @@ catch (ApiException<SetDesiredCapacityError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[SetDesiredCapacityError](src/AmazonEc2AutoScaling/Errors/SetDesiredCapacityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetDesiredCapacityError&gt;&gt; SetDesiredCapacityAsResult(SetDesiredCapacityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3764,6 +5172,33 @@ catch (ApiException<SetInstanceHealthError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetInstanceHealthAsResult(new SetInstanceHealthRequest
+{
+    Body = new ActionSetInstanceHealthRequest
+    {
+        InstanceId = "some example string",
+        HealthStatus = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3782,6 +5217,8 @@ catch (ApiException<SetInstanceHealthError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[SetInstanceHealthError](src/AmazonEc2AutoScaling/Errors/SetInstanceHealthError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetInstanceHealthError&gt;&gt; SetInstanceHealthAsResult(SetInstanceHealthRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3837,6 +5274,34 @@ catch (ApiException<SetInstanceProtectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetInstanceProtectionAsResult(new SetInstanceProtectionRequest
+{
+    Body = new ActionSetInstanceProtectionRequest
+    {
+        InstanceIds = ["some example string"],
+        AutoScalingGroupName = "some example string",
+        ProtectedFromScaleIn = true,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3855,6 +5320,8 @@ catch (ApiException<SetInstanceProtectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[SetInstanceProtectionError](src/AmazonEc2AutoScaling/Errors/SetInstanceProtectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetInstanceProtectionError&gt;&gt; SetInstanceProtectionAsResult(SetInstanceProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3905,6 +5372,29 @@ catch (ApiException<StartInstanceRefreshError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartInstanceRefreshAsResult(new StartInstanceRefreshRequest
+{
+    Body = new ActionStartInstanceRefreshRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3923,6 +5413,8 @@ catch (ApiException<StartInstanceRefreshError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[StartInstanceRefreshError](src/AmazonEc2AutoScaling/Errors/StartInstanceRefreshError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartInstanceRefreshError&gt;&gt; StartInstanceRefreshAsResult(StartInstanceRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3973,6 +5465,29 @@ catch (ApiException<SuspendProcessesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SuspendProcessesAsResult(new SuspendProcessesRequest
+{
+    Body = new ActionSuspendProcessesRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3991,6 +5506,8 @@ catch (ApiException<SuspendProcessesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[SuspendProcessesError](src/AmazonEc2AutoScaling/Errors/SuspendProcessesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SuspendProcessesError&gt;&gt; SuspendProcessesAsResult(SuspendProcessesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4041,6 +5558,30 @@ catch (ApiException<TerminateInstanceInAutoScalingGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TerminateInstanceInAutoScalingGroupAsResult(
+    new TerminateInstanceInAutoScalingGroupRequest
+    {
+        Body = new ActionTerminateInstanceInAutoScalingGroupRequest { ShouldDecrementDesiredCapacity = true },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4059,6 +5600,8 @@ catch (ApiException<TerminateInstanceInAutoScalingGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[TerminateInstanceInAutoScalingGroupError](src/AmazonEc2AutoScaling/Errors/TerminateInstanceInAutoScalingGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TerminateInstanceInAutoScalingGroupError&gt;&gt; TerminateInstanceInAutoScalingGroupAsResult(TerminateInstanceInAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4113,6 +5656,29 @@ catch (ApiException<DeletePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.DeletePolicyAsResult(new DeletePolicyRequest
+{
+    Body = new ActionDeletePolicyRequest { PolicyName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4131,6 +5697,8 @@ catch (ApiException<DeletePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DeletePolicyError](src/AmazonEc2AutoScaling/Errors/DeletePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeletePolicyError&gt;&gt; DeletePolicyAsResult(DeletePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4178,6 +5746,29 @@ catch (ApiException<DescribePoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.DescribePoliciesAsResult(new DescribePoliciesRequest
+{
+    Body = new ActionDescribePoliciesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4196,6 +5787,8 @@ catch (ApiException<DescribePoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribePoliciesError](src/AmazonEc2AutoScaling/Errors/DescribePoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribePoliciesError&gt;&gt; DescribePoliciesAsResult(DescribePoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4246,6 +5839,29 @@ catch (ApiException<ExecutePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.ExecutePolicyAsResult(new ExecutePolicyRequest
+{
+    Body = new ActionExecutePolicyRequest { PolicyName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4264,6 +5880,8 @@ catch (ApiException<ExecutePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[ExecutePolicyError](src/AmazonEc2AutoScaling/Errors/ExecutePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ExecutePolicyError&gt;&gt; ExecutePolicyAsResult(ExecutePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4318,6 +5936,29 @@ catch (ApiException<CreateScalingPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScalingPlanApi.CreateScalingPlanAsResult(new CreateScalingPlanOperationRequest
+{
+    XAmzTarget = XAmzTargetAutoScalingScalingPlanApi.AnyScaleScalingPlannerFrontendServiceCreateScalingPlan,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4336,6 +5977,8 @@ catch (ApiException<CreateScalingPlanError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[CreateScalingPlanError](src/AmazonEc2AutoScaling/Errors/CreateScalingPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateScalingPlanError&gt;&gt; CreateScalingPlanAsResult(CreateScalingPlanOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4386,6 +6029,29 @@ catch (ApiException<DeleteScalingPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScalingPlanApi.DeleteScalingPlanAsResult(new DeleteScalingPlanOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteScalingPlan.AnyScaleScalingPlannerFrontendServiceDeleteScalingPlan,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4404,6 +6070,8 @@ catch (ApiException<DeleteScalingPlanError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DeleteScalingPlanError](src/AmazonEc2AutoScaling/Errors/DeleteScalingPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteScalingPlanError&gt;&gt; DeleteScalingPlanAsResult(DeleteScalingPlanOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4454,6 +6122,29 @@ catch (ApiException<DescribeScalingPlansError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScalingPlanApi.DescribeScalingPlansAsResult(new DescribeScalingPlansOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeScalingPlans.AnyScaleScalingPlannerFrontendServiceDescribeScalingPlans,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4472,6 +6163,8 @@ catch (ApiException<DescribeScalingPlansError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeScalingPlansError](src/AmazonEc2AutoScaling/Errors/DescribeScalingPlansError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeScalingPlansError&gt;&gt; DescribeScalingPlansAsResult(DescribeScalingPlansOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4522,6 +6215,29 @@ catch (ApiException<UpdateScalingPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScalingPlanApi.UpdateScalingPlanAsResult(new UpdateScalingPlanOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateScalingPlan.AnyScaleScalingPlannerFrontendServiceUpdateScalingPlan,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4540,6 +6256,8 @@ catch (ApiException<UpdateScalingPlanError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[UpdateScalingPlanError](src/AmazonEc2AutoScaling/Errors/UpdateScalingPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateScalingPlanError&gt;&gt; UpdateScalingPlanAsResult(UpdateScalingPlanOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4598,6 +6316,33 @@ catch (ApiException<BatchDeleteScheduledActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledAction.BatchDeleteScheduledActionAsResult(new BatchDeleteScheduledActionRequest
+{
+    Body = new ActionBatchDeleteScheduledActionRequest
+    {
+        AutoScalingGroupName = "some example string",
+        ScheduledActionNames = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4616,6 +6361,8 @@ catch (ApiException<BatchDeleteScheduledActionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[BatchDeleteScheduledActionError](src/AmazonEc2AutoScaling/Errors/BatchDeleteScheduledActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchDeleteScheduledActionError&gt;&gt; BatchDeleteScheduledActionAsResult(BatchDeleteScheduledActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4670,6 +6417,33 @@ catch (ApiException<DeleteScheduledActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledAction.DeleteScheduledActionAsResult(new DeleteScheduledActionRequest
+{
+    Body = new ActionDeleteScheduledActionRequest
+    {
+        AutoScalingGroupName = "some example string",
+        ScheduledActionName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4688,6 +6462,8 @@ catch (ApiException<DeleteScheduledActionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DeleteScheduledActionError](src/AmazonEc2AutoScaling/Errors/DeleteScheduledActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteScheduledActionError&gt;&gt; DeleteScheduledActionAsResult(DeleteScheduledActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4738,6 +6514,29 @@ catch (ApiException<DescribeScheduledActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledAction.DescribeScheduledActionsAsResult(new DescribeScheduledActionsRequest
+{
+    Body = new ActionDescribeScheduledActionsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4756,6 +6555,8 @@ catch (ApiException<DescribeScheduledActionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeScheduledActionsError](src/AmazonEc2AutoScaling/Errors/DescribeScheduledActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeScheduledActionsError&gt;&gt; DescribeScheduledActionsAsResult(DescribeScheduledActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4814,6 +6615,33 @@ catch (ApiException<AttachTrafficSourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrafficSource.AttachTrafficSourcesAsResult(new AttachTrafficSourcesRequest
+{
+    Body = new ActionAttachTrafficSourcesRequest
+    {
+        AutoScalingGroupName = "some example string",
+        TrafficSources = [new TrafficSourceIdentifier { Identifier = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4832,6 +6660,8 @@ catch (ApiException<AttachTrafficSourcesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[AttachTrafficSourcesError](src/AmazonEc2AutoScaling/Errors/AttachTrafficSourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AttachTrafficSourcesError&gt;&gt; AttachTrafficSourcesAsResult(AttachTrafficSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4882,6 +6712,29 @@ catch (ApiException<DescribeTrafficSourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrafficSource.DescribeTrafficSourcesAsResult(new DescribeTrafficSourcesOperationRequest
+{
+    Body = new ActionDescribeTrafficSourcesRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4900,6 +6753,8 @@ catch (ApiException<DescribeTrafficSourcesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeTrafficSourcesError](src/AmazonEc2AutoScaling/Errors/DescribeTrafficSourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeTrafficSourcesError&gt;&gt; DescribeTrafficSourcesAsResult(DescribeTrafficSourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4954,6 +6809,33 @@ catch (ApiException<DetachTrafficSourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrafficSource.DetachTrafficSourcesAsResult(new DetachTrafficSourcesRequest
+{
+    Body = new ActionDetachTrafficSourcesRequest
+    {
+        AutoScalingGroupName = "some example string",
+        TrafficSources = [new TrafficSourceIdentifier { Identifier = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4972,6 +6854,8 @@ catch (ApiException<DetachTrafficSourcesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DetachTrafficSourcesError](src/AmazonEc2AutoScaling/Errors/DetachTrafficSourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachTrafficSourcesError&gt;&gt; DetachTrafficSourcesAsResult(DetachTrafficSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5026,6 +6910,29 @@ catch (ApiException<DeleteWarmPoolError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WarmPool.DeleteWarmPoolAsResult(new DeleteWarmPoolRequest
+{
+    Body = new ActionDeleteWarmPoolRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5044,6 +6951,8 @@ catch (ApiException<DeleteWarmPoolError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DeleteWarmPoolError](src/AmazonEc2AutoScaling/Errors/DeleteWarmPoolError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteWarmPoolError&gt;&gt; DeleteWarmPoolAsResult(DeleteWarmPoolRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5094,6 +7003,29 @@ catch (ApiException<DescribeWarmPoolError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WarmPool.DescribeWarmPoolAsResult(new DescribeWarmPoolRequest
+{
+    Body = new ActionDescribeWarmPoolRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5112,6 +7044,8 @@ catch (ApiException<DescribeWarmPoolError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[DescribeWarmPoolError](src/AmazonEc2AutoScaling/Errors/DescribeWarmPoolError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeWarmPoolError&gt;&gt; DescribeWarmPoolAsResult(DescribeWarmPoolRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5162,6 +7096,29 @@ catch (ApiException<PutWarmPoolError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WarmPool.PutWarmPoolAsResult(new PutWarmPoolRequest
+{
+    Body = new ActionPutWarmPoolRequest { AutoScalingGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5180,6 +7137,8 @@ catch (ApiException<PutWarmPoolError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEc2AutoScaling/Core/Exceptions/ApiException.cs)&lt;[PutWarmPoolError](src/AmazonEc2AutoScaling/Errors/PutWarmPoolError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutWarmPoolError&gt;&gt; PutWarmPoolAsResult(PutWarmPoolRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

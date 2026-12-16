@@ -8,11 +8,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionDescribeLaunchConfigurationsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeLaunchConfigurations";
+    public string Action { get; private init; } = "DescribeLaunchConfigurations";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The launch configuration names. If you omit this property, all launch configurations are described. Array Members: Maximum number of 50 items.

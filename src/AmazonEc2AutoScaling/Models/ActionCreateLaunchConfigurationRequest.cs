@@ -8,11 +8,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionCreateLaunchConfigurationRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CreateLaunchConfiguration";
+    public string Action { get; private init; } = "CreateLaunchConfiguration";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The name of the launch configuration. This name must be unique per Region per account.

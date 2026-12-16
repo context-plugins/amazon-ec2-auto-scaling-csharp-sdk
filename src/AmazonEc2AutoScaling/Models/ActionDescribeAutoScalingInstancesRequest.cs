@@ -8,11 +8,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionDescribeAutoScalingInstancesRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeAutoScalingInstances";
+    public string Action { get; private init; } = "DescribeAutoScalingInstances";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The IDs of the instances. If you omit this property, all Auto Scaling instances are described. If you specify an ID that does not exist, it is ignored with no error. Array Members: Maximum number of 50 items.

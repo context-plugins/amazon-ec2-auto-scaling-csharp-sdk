@@ -53,6 +53,32 @@ public sealed class WarmPool
             cancellationToken);
 
     /// <summary>
+    /// Delete Warm Pool
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteWarmPoolError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the warm pool for the specified Auto Scaling group. For more information, see Warm pools for Amazon EC2 Auto Scaling in the Amazon EC2 Auto Scaling User Guide.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteWarmPoolError>> DeleteWarmPoolAsResult(DeleteWarmPoolRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=DeleteWarmPool"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            DeleteWarmPoolError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Describe Warm Pool
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -80,6 +106,32 @@ public sealed class WarmPool
             cancellationToken);
 
     /// <summary>
+    /// Describe Warm Pool
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DescribeWarmPoolError"/> instance.</returns>
+    /// <remarks>
+    /// Gets information about a warm pool and its instances. For more information, see Warm pools for Amazon EC2 Auto Scaling in the Amazon EC2 Auto Scaling User Guide.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DescribeWarmPoolError>> DescribeWarmPoolAsResult(DescribeWarmPoolRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=DescribeWarmPool"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            DescribeWarmPoolError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Put Warm Pool
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -94,6 +146,32 @@ public sealed class WarmPool
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/?Action=PutWarmPool"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            PutWarmPoolError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Put Warm Pool
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="PutWarmPoolError"/> instance.</returns>
+    /// <remarks>
+    /// Creates or updates a warm pool for the specified Auto Scaling group. A warm pool is a pool of pre-initialized EC2 instances that sits alongside the Auto Scaling group. Whenever your application needs to scale out, the Auto Scaling group can draw on the warm pool to meet its new desired capacity. This operation must be called from the Region in which the Auto Scaling group was created. You can view the instances in the warm pool using the DescribeWarmPool API call. If you are no longer using a warm pool, you can delete it by calling the DeleteWarmPool API. For more information, see Warm pools for Amazon EC2 Auto Scaling in the Amazon EC2 Auto Scaling User Guide.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, PutWarmPoolError>> PutWarmPoolAsResult(PutWarmPoolRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/?Action=PutWarmPool"),
             [],
             [],

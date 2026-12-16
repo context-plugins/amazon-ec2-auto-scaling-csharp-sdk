@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `AttachInstances(AttachInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AttachInstancesError>> AttachInstancesAsResult(AttachInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AttachInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `BatchPutScheduledUpdateGroupAction(BatchPutScheduledUpdateGroupActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchPutScheduledUpdateGroupActionError>> BatchPutScheduledUpdateGroupActionAsResult(BatchPutScheduledUpdateGroupActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchPutScheduledUpdateGroupActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `CancelInstanceRefresh(CancelInstanceRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CancelInstanceRefreshError>> CancelInstanceRefreshAsResult(CancelInstanceRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelInstanceRefreshError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `CompleteLifecycleAction(CompleteLifecycleActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CompleteLifecycleActionError>> CompleteLifecycleActionAsResult(CompleteLifecycleActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CompleteLifecycleActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `CreateOrUpdateTags(CreateOrUpdateTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateOrUpdateTagsError>> CreateOrUpdateTagsAsResult(CreateOrUpdateTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateOrUpdateTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DeleteTags(DeleteTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteTagsError>> DeleteTagsAsResult(DeleteTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +108,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeAccountLimits(DescribeAccountLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAccountLimitsError>> DescribeAccountLimitsAsResult(DescribeAccountLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAccountLimitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +124,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeAccountSettings(DescribeAccountSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAccountSettingsError>> DescribeAccountSettingsAsResult(DescribeAccountSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAccountSettingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -132,6 +140,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeAdjustmentTypes(DescribeAdjustmentTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAdjustmentTypesError>> DescribeAdjustmentTypesAsResult(DescribeAdjustmentTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAdjustmentTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +156,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeAutoScalingInstances(DescribeAutoScalingInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAutoScalingInstancesError>> DescribeAutoScalingInstancesAsResult(DescribeAutoScalingInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAutoScalingInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -162,6 +172,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeAutoScalingNotificationTypes(DescribeAutoScalingNotificationTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAutoScalingNotificationTypesError>> DescribeAutoScalingNotificationTypesAsResult(DescribeAutoScalingNotificationTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAutoScalingNotificationTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,6 +188,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeInstanceRefreshes(DescribeInstanceRefreshesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeInstanceRefreshesError>> DescribeInstanceRefreshesAsResult(DescribeInstanceRefreshesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeInstanceRefreshesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -192,6 +204,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeLifecycleHookTypes(DescribeLifecycleHookTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeLifecycleHookTypesError>> DescribeLifecycleHookTypesAsResult(DescribeLifecycleHookTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeLifecycleHookTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -207,6 +220,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeMetricCollectionTypes(DescribeMetricCollectionTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMetricCollectionTypesError>> DescribeMetricCollectionTypesAsResult(DescribeMetricCollectionTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMetricCollectionTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -222,6 +236,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeScalingActivities(DescribeScalingActivitiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeScalingActivitiesError>> DescribeScalingActivitiesAsResult(DescribeScalingActivitiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeScalingActivitiesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -238,6 +253,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeScalingPlanResources(DescribeScalingPlanResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeScalingPlanResourcesError>> DescribeScalingPlanResourcesAsResult(DescribeScalingPlanResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeScalingPlanResourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -253,6 +269,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeScalingProcessTypes(DescribeScalingProcessTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeScalingProcessTypesError>> DescribeScalingProcessTypesAsResult(DescribeScalingProcessTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeScalingProcessTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -268,6 +285,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeTags(DescribeTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeTagsError>> DescribeTagsAsResult(DescribeTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -283,6 +301,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DescribeTerminationPolicyTypes(DescribeTerminationPolicyTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeTerminationPolicyTypesError>> DescribeTerminationPolicyTypesAsResult(DescribeTerminationPolicyTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTerminationPolicyTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -298,6 +317,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DetachInstances(DetachInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DetachInstancesError>> DetachInstancesAsResult(DetachInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DetachInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -313,6 +333,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `DisableMetricsCollection(DisableMetricsCollectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DisableMetricsCollectionError>> DisableMetricsCollectionAsResult(DisableMetricsCollectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisableMetricsCollectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -328,6 +349,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `EnableMetricsCollection(EnableMetricsCollectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, EnableMetricsCollectionError>> EnableMetricsCollectionAsResult(EnableMetricsCollectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EnableMetricsCollectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -343,6 +365,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `EnterStandby(EnterStandbyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, EnterStandbyError>> EnterStandbyAsResult(EnterStandbyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EnterStandbyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -358,6 +381,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `ExitStandby(ExitStandbyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ExitStandbyError>> ExitStandbyAsResult(ExitStandbyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExitStandbyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -373,6 +397,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `GetPredictiveScalingForecast(GetPredictiveScalingForecastRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetPredictiveScalingForecastError>> GetPredictiveScalingForecastAsResult(GetPredictiveScalingForecastRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPredictiveScalingForecastError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -389,6 +414,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `GetScalingPlanResourceForecastData(GetScalingPlanResourceForecastDataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetScalingPlanResourceForecastDataError>> GetScalingPlanResourceForecastDataAsResult(GetScalingPlanResourceForecastDataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetScalingPlanResourceForecastDataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -404,6 +430,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `LaunchInstances(LaunchInstancesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, LaunchInstancesApiError>> LaunchInstancesAsResult(LaunchInstancesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<LaunchInstancesApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -419,6 +446,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `PutAccountSetting(PutAccountSettingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> PutAccountSettingAsResult(PutAccountSettingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -432,6 +460,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `PutScalingPolicy(PutScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutScalingPolicyError>> PutScalingPolicyAsResult(PutScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutScalingPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -447,6 +476,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `PutScheduledUpdateGroupAction(PutScheduledUpdateGroupActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutScheduledUpdateGroupActionError>> PutScheduledUpdateGroupActionAsResult(PutScheduledUpdateGroupActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutScheduledUpdateGroupActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -462,6 +492,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `RecordLifecycleActionHeartbeat(RecordLifecycleActionHeartbeatRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RecordLifecycleActionHeartbeatError>> RecordLifecycleActionHeartbeatAsResult(RecordLifecycleActionHeartbeatRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RecordLifecycleActionHeartbeatError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -477,6 +508,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `ResumeProcesses(ResumeProcessesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ResumeProcessesError>> ResumeProcessesAsResult(ResumeProcessesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResumeProcessesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -492,6 +524,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `RollbackInstanceRefresh(RollbackInstanceRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RollbackInstanceRefreshError>> RollbackInstanceRefreshAsResult(RollbackInstanceRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RollbackInstanceRefreshError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -507,6 +540,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `SetDesiredCapacity(SetDesiredCapacityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SetDesiredCapacityError>> SetDesiredCapacityAsResult(SetDesiredCapacityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SetDesiredCapacityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -522,6 +556,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `SetInstanceHealth(SetInstanceHealthRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SetInstanceHealthError>> SetInstanceHealthAsResult(SetInstanceHealthRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SetInstanceHealthError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -537,6 +572,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `SetInstanceProtection(SetInstanceProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SetInstanceProtectionError>> SetInstanceProtectionAsResult(SetInstanceProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SetInstanceProtectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -552,6 +588,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `StartInstanceRefresh(StartInstanceRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartInstanceRefreshError>> StartInstanceRefreshAsResult(StartInstanceRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartInstanceRefreshError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -567,6 +604,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `SuspendProcesses(SuspendProcessesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SuspendProcessesError>> SuspendProcessesAsResult(SuspendProcessesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SuspendProcessesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -582,6 +620,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEc2AutoScaling/Api/Operation
 - **Signature**: `TerminateInstanceInAutoScalingGroup(TerminateInstanceInAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TerminateInstanceInAutoScalingGroupError>> TerminateInstanceInAutoScalingGroupAsResult(TerminateInstanceInAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TerminateInstanceInAutoScalingGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -6,11 +6,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionPutAccountSettingRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "PutAccountSetting";
+    public string Action { get; private init; } = "PutAccountSetting";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The name of the account setting to modify. Each account setting has a unique name that identifies the specific feature it controls.

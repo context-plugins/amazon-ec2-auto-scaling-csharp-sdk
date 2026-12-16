@@ -12,6 +12,7 @@ Accessor: `client.NotificationConfigurationApi` · Source: `src/AmazonEc2AutoSca
 - **Signature**: `DeleteNotificationConfiguration(DeleteNotificationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteNotificationConfigurationError>> DeleteNotificationConfigurationAsResult(DeleteNotificationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteNotificationConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.NotificationConfigurationApi` · Source: `src/AmazonEc2AutoSca
 - **Signature**: `DescribeNotificationConfigurations(DescribeNotificationConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeNotificationConfigurationsError>> DescribeNotificationConfigurationsAsResult(DescribeNotificationConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeNotificationConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.NotificationConfigurationApi` · Source: `src/AmazonEc2AutoSca
 - **Signature**: `PutNotificationConfiguration(PutNotificationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutNotificationConfigurationError>> PutNotificationConfigurationAsResult(PutNotificationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutNotificationConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

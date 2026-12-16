@@ -12,6 +12,7 @@ Accessor: `client.LifecycleHookApi` · Source: `src/AmazonEc2AutoScaling/Api/Lif
 - **Signature**: `DeleteLifecycleHook(DeleteLifecycleHookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteLifecycleHookError>> DeleteLifecycleHookAsResult(DeleteLifecycleHookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLifecycleHookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.LifecycleHookApi` · Source: `src/AmazonEc2AutoScaling/Api/Lif
 - **Signature**: `DescribeLifecycleHooks(DescribeLifecycleHooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeLifecycleHooksError>> DescribeLifecycleHooksAsResult(DescribeLifecycleHooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeLifecycleHooksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.LifecycleHookApi` · Source: `src/AmazonEc2AutoScaling/Api/Lif
 - **Signature**: `PutLifecycleHook(PutLifecycleHookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutLifecycleHookError>> PutLifecycleHookAsResult(PutLifecycleHookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutLifecycleHookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

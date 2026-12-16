@@ -6,11 +6,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionDescribeLoadBalancerTargetGroupsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeLoadBalancerTargetGroups";
+    public string Action { get; private init; } = "DescribeLoadBalancerTargetGroups";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The name of the Auto Scaling group.

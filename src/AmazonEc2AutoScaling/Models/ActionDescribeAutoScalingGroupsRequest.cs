@@ -8,11 +8,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionDescribeAutoScalingGroupsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeAutoScalingGroups";
+    public string Action { get; private init; } = "DescribeAutoScalingGroups";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The names of the Auto Scaling groups. By default, you can only specify up to 50 names. You can optionally increase this limit using the MaxRecords property. If you omit this property, all Auto Scaling groups are described.

@@ -5,11 +5,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionDescribeAccountLimitsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeAccountLimits";
+    public string Action { get; private init; } = "DescribeAccountLimits";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

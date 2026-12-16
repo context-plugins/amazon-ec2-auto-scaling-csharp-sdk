@@ -12,6 +12,7 @@ Accessor: `client.AutoScalingGroupApi` · Source: `src/AmazonEc2AutoScaling/Api/
 - **Signature**: `CreateAutoScalingGroup(CreateAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateAutoScalingGroupError>> CreateAutoScalingGroupAsResult(CreateAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAutoScalingGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.AutoScalingGroupApi` · Source: `src/AmazonEc2AutoScaling/Api/
 - **Signature**: `DeleteAutoScalingGroup(DeleteAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteAutoScalingGroupError>> DeleteAutoScalingGroupAsResult(DeleteAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAutoScalingGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.AutoScalingGroupApi` · Source: `src/AmazonEc2AutoScaling/Api/
 - **Signature**: `DescribeAutoScalingGroups(DescribeAutoScalingGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAutoScalingGroupsError>> DescribeAutoScalingGroupsAsResult(DescribeAutoScalingGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAutoScalingGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.AutoScalingGroupApi` · Source: `src/AmazonEc2AutoScaling/Api/
 - **Signature**: `UpdateAutoScalingGroup(UpdateAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateAutoScalingGroupError>> UpdateAutoScalingGroupAsResult(UpdateAutoScalingGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAutoScalingGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

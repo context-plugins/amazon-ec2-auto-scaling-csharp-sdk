@@ -6,11 +6,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionSetInstanceHealthRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "SetInstanceHealth";
+    public string Action { get; private init; } = "SetInstanceHealth";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The ID of the instance.

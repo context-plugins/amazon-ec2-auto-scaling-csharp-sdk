@@ -7,11 +7,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionStartInstanceRefreshRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "StartInstanceRefresh";
+    public string Action { get; private init; } = "StartInstanceRefresh";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The name of the Auto Scaling group.

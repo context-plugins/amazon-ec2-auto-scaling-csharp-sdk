@@ -8,11 +8,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionDetachLoadBalancerTargetGroupsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DetachLoadBalancerTargetGroups";
+    public string Action { get; private init; } = "DetachLoadBalancerTargetGroups";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The name of the Auto Scaling group.

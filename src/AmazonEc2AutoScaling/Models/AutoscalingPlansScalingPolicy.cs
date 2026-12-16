@@ -19,8 +19,9 @@ public record AutoscalingPlansScalingPolicy
     /// <summary>
     /// The type of scaling policy.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("PolicyType")]
-    public string PolicyType { get; } = "TargetTrackingScaling";
+    public string PolicyType { get; private init; } = "TargetTrackingScaling";
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("TargetTrackingConfiguration")]

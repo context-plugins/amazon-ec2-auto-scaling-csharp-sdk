@@ -12,6 +12,7 @@ Accessor: `client.LoadBalancerTargetGroup` · Source: `src/AmazonEc2AutoScaling/
 - **Signature**: `AttachLoadBalancerTargetGroups(AttachLoadBalancerTargetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AttachLoadBalancerTargetGroupsError>> AttachLoadBalancerTargetGroupsAsResult(AttachLoadBalancerTargetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AttachLoadBalancerTargetGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.LoadBalancerTargetGroup` · Source: `src/AmazonEc2AutoScaling/
 - **Signature**: `DescribeLoadBalancerTargetGroups(DescribeLoadBalancerTargetGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeLoadBalancerTargetGroupsError>> DescribeLoadBalancerTargetGroupsAsResult(DescribeLoadBalancerTargetGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeLoadBalancerTargetGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.LoadBalancerTargetGroup` · Source: `src/AmazonEc2AutoScaling/
 - **Signature**: `DetachLoadBalancerTargetGroups(DetachLoadBalancerTargetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DetachLoadBalancerTargetGroupsError>> DetachLoadBalancerTargetGroupsAsResult(DetachLoadBalancerTargetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DetachLoadBalancerTargetGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

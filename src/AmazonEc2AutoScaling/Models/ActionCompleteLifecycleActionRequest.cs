@@ -6,11 +6,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionCompleteLifecycleActionRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CompleteLifecycleAction";
+    public string Action { get; private init; } = "CompleteLifecycleAction";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     /// <summary>
     /// The name of the lifecycle hook.

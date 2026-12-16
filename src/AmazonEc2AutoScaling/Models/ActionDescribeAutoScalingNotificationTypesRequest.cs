@@ -5,11 +5,13 @@ namespace AmazonEc2AutoScaling.Models;
 
 public record ActionDescribeAutoScalingNotificationTypesRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeAutoScalingNotificationTypes";
+    public string Action { get; private init; } = "DescribeAutoScalingNotificationTypes";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-01-01";
+    public string Version { get; private init; } = "2011-01-01";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

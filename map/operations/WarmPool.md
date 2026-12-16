@@ -12,6 +12,7 @@ Accessor: `client.WarmPool` · Source: `src/AmazonEc2AutoScaling/Api/WarmPool.cs
 - **Signature**: `DeleteWarmPool(DeleteWarmPoolRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteWarmPoolError>> DeleteWarmPoolAsResult(DeleteWarmPoolRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWarmPoolError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.WarmPool` · Source: `src/AmazonEc2AutoScaling/Api/WarmPool.cs
 - **Signature**: `DescribeWarmPool(DescribeWarmPoolRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeWarmPoolError>> DescribeWarmPoolAsResult(DescribeWarmPoolRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeWarmPoolError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.WarmPool` · Source: `src/AmazonEc2AutoScaling/Api/WarmPool.cs
 - **Signature**: `PutWarmPool(PutWarmPoolRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutWarmPoolError>> PutWarmPoolAsResult(PutWarmPoolRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutWarmPoolError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

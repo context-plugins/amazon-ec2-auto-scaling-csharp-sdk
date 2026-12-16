@@ -12,6 +12,7 @@ Accessor: `client.TrafficSource` · Source: `src/AmazonEc2AutoScaling/Api/Traffi
 - **Signature**: `AttachTrafficSources(AttachTrafficSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AttachTrafficSourcesError>> AttachTrafficSourcesAsResult(AttachTrafficSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AttachTrafficSourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.TrafficSource` · Source: `src/AmazonEc2AutoScaling/Api/Traffi
 - **Signature**: `DescribeTrafficSources(DescribeTrafficSourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeTrafficSourcesError>> DescribeTrafficSourcesAsResult(DescribeTrafficSourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTrafficSourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.TrafficSource` · Source: `src/AmazonEc2AutoScaling/Api/Traffi
 - **Signature**: `DetachTrafficSources(DetachTrafficSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DetachTrafficSourcesError>> DetachTrafficSourcesAsResult(DetachTrafficSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DetachTrafficSourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
